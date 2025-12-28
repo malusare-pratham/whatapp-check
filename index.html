@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form to WhatsApp</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+  form { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+  input, textarea, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+  button { background: #25D366; color: white; border: none; cursor: pointer; font-weight: bold; }
+  button:hover { background: #128C7E; }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Contact Form</h2>
+
+<form id="contactForm">
+  <input type="text" id="name" placeholder="तुमचे नाव" required>
+  <input type="email" id="email" placeholder="तुमचा ईमेल" required>
+  <textarea id="message" placeholder="तुमचा संदेश" required></textarea>
+  <button type="submit">Send to WhatsApp</button>
+</form>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault(); // Form submit default रोखतो
+
+  // Form Data घेतो
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  // WhatsApp message तयार करतो
+  const whatsappMessage = `नाव: ${name}%0Aईमेल: ${email}%0Aसंदेश: ${message}`;
+
+  // तुझा WhatsApp नंबर (country code सहित) – बदलून टाका
+  const phoneNumber = "919403926494";
+
+  // WhatsApp Open
+  window.open(`https://wa.me/${phoneNumber}?text=${whatsappMessage}`, "_blank");
+});
+</script>
+
+</body>
+</html>
